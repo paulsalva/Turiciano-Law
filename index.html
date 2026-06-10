@@ -1,1109 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Turiciano Law — Website Copy Draft</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --charcoal: #1a1a1a;
-    --charcoal-mid: #2c2c2c;
-    --charcoal-light: #3d3d3d;
-    --white: #f5f3ef;
-    --gold: #b8913c;
-    --gold-light: #d4ac5a;
-    --steel: #6b8fa8;
-    --steel-light: #8aadca;
-    --muted: #6b6560;
-    --border: rgba(184,145,60,0.25);
-    --font-display: 'Playfair Display', Georgia, serif;
-    --font-body: 'DM Sans', sans-serif;
-    --font-mono: 'DM Mono', monospace;
-  }
-
-  body {
-    background: #f0ede8;
-    color: var(--charcoal);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  /* ── DOCUMENT CHROME ── */
-  .doc-header {
-    background: var(--charcoal);
-    color: var(--white);
-    padding: 1.25rem 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .doc-header h1 { font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0.08em; color: var(--gold-light); }
-  .doc-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
-
-  /* ── PAGE SECTIONS ── */
-  .section {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 3.5rem 2.5rem;
-    border-bottom: 1px solid rgba(0,0,0,0.08);
-  }
-  .section:last-child { border-bottom: none; }
-
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* ── HERO SECTION ── */
-  .hero {
-    background: var(--charcoal);
-    color: var(--white);
-    padding: 5rem 2.5rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: 0; right: 0;
-    width: 40%;
-    height: 100%;
-    background: linear-gradient(135deg, transparent 0%, rgba(184,145,60,0.06) 100%);
-    pointer-events: none;
-  }
-  .hero-inner { max-width: 900px; margin: 0 auto; }
-  .hero-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-  .hero h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
-    font-weight: 900;
-    line-height: 1.1;
-    color: var(--white);
-    margin-bottom: 1.5rem;
-    max-width: 720px;
-  }
-  .hero h2 em {
-    color: var(--gold-light);
-    font-style: italic;
-  }
-  .hero-sub {
-    font-size: 1.1rem;
-    color: rgba(245,243,239,0.72);
-    max-width: 600px;
-    margin-bottom: 2.5rem;
-    line-height: 1.6;
-  }
-  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
-  .cta-primary {
-    background: var(--gold);
-    color: var(--charcoal);
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 0.9rem;
-    letter-spacing: 0.05em;
-    padding: 0.85rem 2rem;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-  }
-  .cta-secondary {
-    background: transparent;
-    color: var(--white);
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: 0.9rem;
-    letter-spacing: 0.05em;
-    padding: 0.85rem 2rem;
-    border: 1px solid rgba(245,243,239,0.3);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-  }
-  .trust-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0;
-    border-top: 1px solid rgba(184,145,60,0.2);
-    padding-top: 2rem;
-  }
-  .trust-item {
-    flex: 1;
-    min-width: 160px;
-    padding: 1rem 1.5rem 1rem 0;
-  }
-  .trust-number {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--gold-light);
-    display: block;
-    line-height: 1;
-    margin-bottom: 0.25rem;
-  }
-  .trust-label { font-size: 0.78rem; color: rgba(245,243,239,0.55); letter-spacing: 0.04em; }
-
-  /* ── COPY BLOCKS ── */
-  .copy-headline {
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--charcoal);
-    margin-bottom: 1rem;
-  }
-  .copy-headline em { color: var(--gold); font-style: italic; }
-  .copy-sub {
-    font-size: 1.05rem;
-    color: var(--muted);
-    margin-bottom: 1.5rem;
-    max-width: 660px;
-  }
-  .body-copy {
-    font-size: 0.97rem;
-    color: #3a3633;
-    line-height: 1.8;
-    max-width: 660px;
-  }
-  .body-copy p { margin-bottom: 1rem; }
-  .body-copy p:last-child { margin-bottom: 0; }
-
-  /* ── QUOTE CALLOUT ── */
-  .pullquote {
-    background: var(--charcoal);
-    color: var(--white);
-    padding: 2.5rem 3rem;
-    margin: 2rem 0;
-    position: relative;
-  }
-  .pullquote::before {
-    content: '"';
-    font-family: var(--font-display);
-    font-size: 6rem;
-    color: var(--gold);
-    position: absolute;
-    top: -1rem;
-    left: 2rem;
-    line-height: 1;
-    opacity: 0.6;
-  }
-  .pullquote p {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.15rem;
-    line-height: 1.5;
-    color: var(--white);
-    padding-top: 1.5rem;
-  }
-  .pullquote-attr {
-    margin-top: 1rem;
-    font-size: 0.78rem;
-    font-family: var(--font-mono);
-    letter-spacing: 0.08em;
-    color: var(--gold-light);
-  }
-
-  /* ── PRACTICE AREA CARDS ── */
-  .practice-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1px;
-    background: rgba(0,0,0,0.1);
-    margin-top: 2rem;
-    border: 1px solid rgba(0,0,0,0.1);
-  }
-  .practice-card {
-    background: #f5f2ed;
-    padding: 2rem 1.75rem;
-    position: relative;
-    transition: background 0.2s;
-  }
-  .practice-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px;
-    height: 100%;
-    background: var(--gold);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .practice-card:hover { background: #ede9e2; }
-  .practice-card:hover::before { opacity: 1; }
-  .practice-icon {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-    display: block;
-    color: var(--gold);
-  }
-  .practice-title {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--charcoal);
-    margin-bottom: 0.6rem;
-  }
-  .practice-body { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
-  .practice-link {
-    display: inline-block;
-    margin-top: 1rem;
-    font-size: 0.78rem;
-    font-family: var(--font-mono);
-    letter-spacing: 0.08em;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  /* ── BULLET LIST ── */
-  .bullet-list { list-style: none; margin-top: 1.25rem; }
-  .bullet-list li {
-    padding: 0.6rem 0 0.6rem 1.5rem;
-    position: relative;
-    font-size: 0.95rem;
-    color: #3a3633;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-  }
-  .bullet-list li:last-child { border-bottom: none; }
-  .bullet-list li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-    font-weight: 700;
-  }
-
-  /* ── ATTORNEY BIO ── */
-  .bio-layout {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 3rem;
-    margin-top: 1rem;
-  }
-  @media (max-width: 680px) { .bio-layout { grid-template-columns: 1fr; } }
-  .bio-left { }
-  .bio-photo-placeholder {
-    background: var(--charcoal-mid);
-    aspect-ratio: 4/5;
-    display: flex;
-    align-items: flex-end;
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-  }
-  .bio-photo-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: rgba(245,243,239,0.4);
-    text-transform: uppercase;
-  }
-  .credential-list { list-style: none; }
-  .credential-list li {
-    font-size: 0.8rem;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--charcoal-light);
-    font-family: var(--font-mono);
-    letter-spacing: 0.03em;
-  }
-  .credential-list li:last-child { border-bottom: none; }
-  .bio-right {}
-  .bio-name {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--charcoal);
-    margin-bottom: 0.25rem;
-  }
-  .bio-title {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-
-  /* ── FAQ ── */
-  .faq-item {
-    border-bottom: 1px solid rgba(0,0,0,0.08);
-    padding: 1.5rem 0;
-  }
-  .faq-item:first-child { border-top: 1px solid rgba(0,0,0,0.08); }
-  .faq-q {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--charcoal);
-    margin-bottom: 0.6rem;
-  }
-  .faq-a { font-size: 0.93rem; color: var(--muted); line-height: 1.7; }
-
-  /* ── CTA BANNER ── */
-  .cta-banner {
-    background: var(--charcoal);
-    color: var(--white);
-    padding: 4rem 2.5rem;
-    text-align: center;
-    position: relative;
-  }
-  .cta-banner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 40px,
-      rgba(184,145,60,0.03) 40px,
-      rgba(184,145,60,0.03) 41px
-    );
-  }
-  .cta-banner-inner { position: relative; max-width: 660px; margin: 0 auto; }
-  .cta-banner h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 3vw, 2.8rem);
-    font-weight: 900;
-    line-height: 1.15;
-    margin-bottom: 1rem;
-  }
-  .cta-banner p { color: rgba(245,243,239,0.65); margin-bottom: 2rem; font-size: 1rem; }
-
-  /* ── SOCIAL PROOF ── */
-  .proof-strip {
-    background: var(--charcoal-mid);
-    color: var(--white);
-    padding: 1.25rem 2.5rem;
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .proof-item {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: rgba(245,243,239,0.5);
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .proof-item::before { content: '●'; color: var(--gold); font-size: 8px; }
-
-  /* ── URGENCY BAR ── */
-  .urgency-bar {
-    background: var(--gold);
-    padding: 0.7rem 2.5rem;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
-    color: var(--charcoal);
-    font-weight: 600;
-  }
-
-  /* ── WHO WE REPRESENT ── */
-  .represent-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-  }
-  .represent-tag {
-    background: var(--charcoal);
-    color: var(--white);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    padding: 0.5rem 1rem;
-    text-transform: uppercase;
-  }
-
-  /* ── DISPUTE TYPES ── */
-  .dispute-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-  }
-  .dispute-item {
-    background: rgba(0,0,0,0.04);
-    border-left: 3px solid var(--gold);
-    padding: 0.7rem 1rem;
-    font-size: 0.875rem;
-    color: var(--charcoal-light);
-  }
-
-  /* ── CONTACT FORM ── */
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-  @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
-  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-  .form-group.full { grid-column: 1 / -1; }
-  .form-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .form-input, .form-select, .form-textarea {
-    background: #fff;
-    border: 1px solid rgba(0,0,0,0.12);
-    padding: 0.75rem 1rem;
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    color: var(--charcoal);
-    width: 100%;
-    appearance: none;
-  }
-  .form-textarea { min-height: 120px; resize: vertical; }
-  .form-submit {
-    background: var(--gold);
-    color: var(--charcoal);
-    border: none;
-    padding: 1rem 2.5rem;
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    margin-top: 0.5rem;
-    width: 100%;
-    text-transform: uppercase;
-  }
-
-  /* ── SEO PAGES ── */
-  .seo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1px;
-    background: rgba(0,0,0,0.08);
-    margin-top: 1.5rem;
-    border: 1px solid rgba(0,0,0,0.08);
-  }
-  .seo-card {
-    background: #f5f2ed;
-    padding: 1.5rem;
-  }
-  .seo-card-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--charcoal);
-    margin-bottom: 0.35rem;
-  }
-  .seo-card-meta {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    color: var(--gold);
-    text-transform: uppercase;
-  }
-
-  /* ── NOTE BOXES ── */
-  .editor-note {
-    background: rgba(184,145,60,0.08);
-    border-left: 3px solid var(--gold);
-    padding: 0.75rem 1rem;
-    font-size: 0.8rem;
-    font-family: var(--font-mono);
-    color: var(--charcoal-light);
-    margin: 1.25rem 0;
-    letter-spacing: 0.02em;
-  }
-  .editor-note strong { color: var(--gold); }
-
-  .page-divider {
-    background: var(--charcoal);
-    color: var(--gold);
-    padding: 1.5rem 2.5rem;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    max-width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .page-divider::after { content: ''; flex: 1; height: 1px; background: rgba(184,145,60,0.3); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Turiciano Law represents Wisconsin contractors, subcontractors, developers, suppliers, and property owners in construction litigation and business disputes.">
+  <title>Turiciano Law | Wisconsin Construction Litigation Attorney</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-
-<!-- DOCUMENT HEADER -->
-<div class="doc-header">
-  <h1>TURICIANO LAW — WEBSITE COPY // FULL DRAFT</h1>
-  <span class="doc-meta">REVISED COPY + MARKUP — v1.2</span>
-</div>
-
-<!-- ═══════════════════════════════════════════════ -->
-<!-- PAGE: HOMEPAGE -->
-<!-- ═══════════════════════════════════════════════ -->
-<div class="page-divider">PAGE: HOMEPAGE</div>
-
-<!-- URGENCY BAR -->
-<div class="urgency-bar">
-  Construction disputes are deadline-sensitive. Lien rights, notice requirements, and response windows can expire quickly.
-</div>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <p class="hero-eyebrow">Wisconsin Construction Litigation Attorney</p>
-    <h2>Construction Disputes Move Fast.<br><em>Your Attorney Should Move Faster.</em></h2>
-    <p class="hero-sub">
-      Turiciano Law represents Wisconsin contractors, subcontractors, developers, suppliers, and property owners in construction disputes involving payment claims, contract disputes, mechanic's liens, defect allegations, warranty claims, and litigation.
-    </p>
-    <div class="cta-row">
-      <a class="cta-primary" href="#contact">Schedule a Consultation →</a>
-      <a class="cta-secondary" href="tel:4145592406">Call (414) 559-2406</a>
+  <div class="site-alert">Construction disputes and lien rights are deadline-sensitive. Speak with counsel before assuming you still have time.</div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Turiciano Law home">
+        <strong>Turiciano Law</strong>
+        <span>Construction Litigation</span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle navigation">
+      <label class="nav-toggle-label" for="nav-toggle"><span></span></label>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="active" href="index.html">Home</a>
+        <a class="" href="practice-areas.html">Practice Areas</a>
+        <a class="" href="attorney.html">Attorney</a>
+        <a class="" href="contact.html">Contact</a>
+      </nav>
+      <a class="header-phone" href="tel:4145592406">Call (414) 559-2406</a>
     </div>
-    <div class="trust-strip">
-      <div class="trust-item">
-        <span class="trust-number">25+</span>
-        <span class="trust-label">Years of Wisconsin Legal Experience — Confirm Exact Claim</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Wisconsin Construction Litigation Attorney</p>
+          <h1>Construction Disputes Move Fast. <em>Your Attorney Should Move Faster.</em></h1>
+          <p class="hero-sub">Turiciano Law represents Wisconsin contractors, subcontractors, developers, suppliers, and property owners in construction disputes involving payment claims, contract disputes, mechanic's liens, defect allegations, warranty claims, and litigation.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="contact.html">Schedule a Consultation</a>
+            <a class="btn btn-secondary" href="practice-areas.html">View Practice Areas</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Key services">
+          <div class="panel-title">Construction-Focused Litigation Counsel</div>
+          <ul>
+            <li>Payment disputes and mechanic's lien enforcement</li>
+            <li>Contract disputes, delay claims, and change order conflicts</li>
+            <li>Construction defect, negligence, and warranty defense</li>
+            <li>State and federal litigation for Wisconsin construction clients</li>
+          </ul>
+        </aside>
       </div>
-      <div class="trust-item">
-        <span class="trust-number">4×</span>
-        <span class="trust-label">Rising Stars Recognition — Verify Years &amp; Usage</span>
+    </section>
+
+    <section class="proof-strip">
+      <div class="proof-inner">
+        <div class="proof-item">Construction Industry Focused</div>
+        <div class="proof-item">Practical Counsel</div>
+        <div class="proof-item">Litigation Ready</div>
+        <div class="proof-item">Serving Clients Across Wisconsin</div>
       </div>
-      <div class="trust-item">
-        <span class="trust-number">State &amp; Federal</span>
-        <span class="trust-label">Admitted in Wisconsin &amp; Illinois Courts</span>
+    </section>
+
+    <section class="section narrow">
+      <div class="section-label">Why It Matters</div>
+      <h2 class="copy-headline">Construction Disputes Do Not Stay Small for Long.</h2>
+      <div class="body-copy" style="margin-top:1.25rem;">
+        <p>A withheld payment, disputed change order, defect allegation, warranty claim, or lawsuit can quickly threaten cash flow, bonding, insurance, and reputation.</p>
+        <p>Turiciano Law helps construction clients act before leverage is lost. We represent contractors and construction businesses pursuing payment and contract claims, and we defend contractors when owners, developers, or former clients allege defective work, negligence, breach of contract, or warranty violations.</p>
+        <p>Because we understand construction contracts, project sequencing, lien rights, insurance issues, and the relationship between general contractors, subcontractors, suppliers, and owners, we do not need weeks to learn the business. We get to work.</p>
       </div>
-      <div class="trust-item">
-        <span class="trust-number">Grafton &amp; Milwaukee</span>
-        <span class="trust-label">Serving Clients Across Wisconsin</span>
+      <div class="quote">
+        <p>"No construction job that has ever been performed - from the Bible until now - has ever gone off without a dispute over money."</p>
+        <cite>David J. Turiciano, Construction Litigation Attorney</cite>
       </div>
-    </div>
-  </div>
-</div>
+    </section>
 
-<!-- SOCIAL PROOF STRIP -->
-<div class="proof-strip">
-  <div class="proof-item">Trusted by Wisconsin Contractors &amp; Developers</div>
-  <div class="proof-item">Construction Industry Focused</div>
-  <div class="proof-item">Practical Counsel, Litigation-Ready Advocacy</div>
-  <div class="proof-item">State &amp; Federal Court Experience</div>
-</div>
-
-<!-- REVIEW NOTE -->
-<div class="section">
-  <div class="section-label">Markup Notes</div>
-  <div class="editor-note"><strong>GLOBAL REVIEW NOTE:</strong> This version tightens the homepage voice, reduces overly combative language, and flags claims that should be approved by David before launch. All credentials, testimonials, awards, office details, response-time promises, and Wisconsin statute-specific statements should be verified before publication.</div>
-</div>
-
-<!-- HERO SUPPORTING COPY -->
-<div class="section">
-  <div class="section-label">Why It Matters</div>
-
-  <div class="pullquote">
-    <p>"No construction job that has ever been performed — from the Bible until now — has ever gone off without a dispute over money."</p>
-    <div class="pullquote-attr">— David J. Turiciano, Construction Litigation Attorney</div>
-  </div>
-
-  <div class="editor-note"><strong>REVIEW NOTE:</strong> Keep this quote only if David approves the placement and still stands by the phrasing. It is memorable, but it may fit better in the attorney bio or about section than at the very top of the homepage.</div>
-
-  <div class="body-copy">
-    <p>
-      Construction disputes do not stay small for long. A withheld payment, disputed change order, defect allegation, warranty claim, or lawsuit can quickly threaten cash flow, bonding, insurance, and reputation.
-    </p>
-    <p>
-      Turiciano Law helps construction clients act before leverage is lost. We represent contractors and construction businesses pursuing payment and contract claims, and we defend contractors when owners, developers, or former clients allege defective work, negligence, breach of contract, or warranty violations.
-    </p>
-    <p>
-      At Turiciano Law, we don't just know litigation — we know construction. We understand contracts, project sequencing, change orders, lien rights, insurance issues, and the relationship between general contractors, subcontractors, suppliers, developers, and owners. That means you don't spend billable hours explaining the business. We get to work.
-    </p>
-  </div>
-</div>
-
-<!-- WHO WE REPRESENT -->
-<div class="section">
-  <div class="section-label">Who We Represent</div>
-  <h2 class="copy-headline">Legal Protection for the People<br>Who <em>Build</em> Wisconsin</h2>
-  <p class="copy-sub">From general contractors to specialty subs, suppliers to property owners — if a construction dispute threatens the business behind the project, Turiciano Law helps you protect your position.</p>
-  <div class="represent-grid">
-    <span class="represent-tag">General Contractors</span>
-    <span class="represent-tag">Subcontractors</span>
-    <span class="represent-tag">Specialty Trades</span>
-    <span class="represent-tag">Developers</span>
-    <span class="represent-tag">Property Owners</span>
-    <span class="represent-tag">Suppliers &amp; Materialmen</span>
-    <span class="represent-tag">Commercial Businesses</span>
-    <span class="represent-tag">Construction Companies</span>
-  </div>
-  <div class="editor-note"><strong>REVIEW NOTE:</strong> "Materialmen" is legally familiar, but it may feel dated to some visitors. Consider using "suppliers and material providers" in user-facing copy and reserving "materialmen" for lien-specific pages.</div>
-  <p style="margin-top:2rem;"><a class="cta-primary" href="#contact">Get Experienced Representation →</a></p>
-</div>
-
-<!-- CONTRACTOR DEFENSE SECTION -->
-<div class="section">
-  <div class="section-label">Contractor Defense</div>
-  <h2 class="copy-headline">A Client Filed a Claim Against Your Business.<br><em>Now What?</em></h2>
-  <p class="copy-sub">Construction companies get sued too — by homeowners, commercial clients, developers, and other project stakeholders who claim the work was defective, incomplete, delayed, or below standard. These claims can affect more than one project. They can affect cash flow, insurance, bonding, and reputation.</p>
-
-  <div class="body-copy">
-    <p>
-      When a client comes after your business, they typically allege one or more of the following: breach of contract (you didn't deliver what the contract promised), negligence (you failed to meet the standard of care required of a construction professional), construction defects (workmanship issues, material failures, or code violations), or warranty claims (express or implied guarantees about the quality of the completed work).
-    </p>
-    <p>
-      Any of these claims — even those that may lack merit — can threaten your business, your bonding capacity, your insurance premiums, and your reputation in the market. Before responding in writing, negotiating informally, or assuming the claim will go away, get legal guidance on the contract, the facts, the notice requirements, and the potential exposure.
-    </p>
-    <p>
-      Wisconsin's Right to Cure Law (Wis. Stat. 895.07) creates a pre-suit process for many construction defect claims. Depending on the claim, the contractor or supplier may have rights to inspect, test, repair, settle, or otherwise respond before litigation proceeds. How you respond during that window matters. A strong, well-documented response can improve leverage. A poorly handled one can weaken your position.
-    </p>
-    <p>
-      At Turiciano Law, we help contractors navigate every stage of a claim filed against them — from the initial demand letter through pre-suit negotiations, the Right to Cure process, and full litigation defense if it comes to that.
-    </p>
-  </div>
-
-  <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.08);">
-    <div style="background:#f5f2ed; padding: 1.5rem; border-left: 3px solid var(--gold);">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--charcoal);">Breach of Contract Defense</div>
-      <div style="font-size: 0.85rem; color: var(--muted);">When a client claims you didn't deliver what the contract required — we review what the contract actually says, what was performed, and whether the claim holds up.</div>
-    </div>
-    <div style="background:#f5f2ed; padding: 1.5rem; border-left: 3px solid var(--gold);">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--charcoal);">Negligence Defense</div>
-      <div style="font-size: 0.85rem; color: var(--muted);">Negligence claims require proof of duty, breach, causation, and damages. We challenge each element — including whether your work actually caused the alleged harm.</div>
-    </div>
-    <div style="background:#f5f2ed; padding: 1.5rem; border-left: 3px solid var(--gold);">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--charcoal);">Construction Defect Defense</div>
-      <div style="font-size: 0.85rem; color: var(--muted);">We work with construction experts to dispute defect allegations, challenge inflated repair estimates, and use Wisconsin's Right to Cure process where applicable before litigation escalates.</div>
-    </div>
-    <div style="background:#f5f2ed; padding: 1.5rem; border-left: 3px solid var(--gold);">
-      <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--charcoal);">Warranty &amp; Fraud Claims</div>
-      <div style="font-size: 0.85rem; color: var(--muted);">Express warranty claims, implied warranty of habitability allegations, and fraud accusations each carry distinct legal standards. We evaluate what the claimant must prove — and where the facts, contract language, or damages theory may not hold up.</div>
-    </div>
-  </div>
-
-  <div class="editor-note"><strong>REVIEW NOTE:</strong> This section should become a dedicated SEO page: "Contractor Being Sued in Wisconsin." Have David review all Right to Cure language before publication because timing and applicability can depend on the facts, project type, and claim type.</div>
-
-  <p style="margin-top:2rem;"><a class="cta-primary" href="#contact">Get a Defense Strategy Today →</a></p>
-</div>
-
-<!-- PRACTICE AREAS -->
-<div class="section">
-  <div class="section-label">Practice Areas</div>
-  <h2 class="copy-headline">The Disputes We Handle.<br>The <em>Business</em> We Protect.</h2>
-  <p class="copy-sub">Each practice area should link to a dedicated page with more specific legal detail, local search targeting, and a focused consultation CTA.</p>
-
-  <div class="practice-grid">
-    <div class="practice-card">
-      <span class="practice-icon">🛡</span>
-      <div class="practice-title">Contractor Defense — When You're the One Being Sued</div>
-      <div class="practice-body">When a former client files a claim against your company — for breach of contract, alleged negligence, construction defects, or warranty failures — the financial and reputational stakes are immediate. We defend Wisconsin contractors, builders, and construction companies against these claims aggressively, including navigating Wisconsin's mandatory Right to Cure pre-suit process, challenging overstated damages, and fighting allegations that don't hold up to scrutiny.</div>
-      <a class="practice-link" href="#">Contractor Defense Wisconsin →</a>
-    </div>
-    <div class="practice-card">
-      <span class="practice-icon">⚖</span>
-      <div class="practice-title">Construction Litigation</div>
-      <div class="practice-body">When projects break down, the financial stakes escalate quickly and the window for protecting your rights closes fast. We represent contractors, subcontractors, and owners in construction disputes involving breach of contract, payment failure, project delays, defective workmanship, and contractor liability — in Wisconsin state and federal courts.</div>
-      <a class="practice-link" href="#">Wisconsin Construction Litigation →</a>
-    </div>
-    <div class="practice-card">
-      <span class="practice-icon">📄</span>
-      <div class="practice-title">Contract Disputes</div>
-      <div class="practice-body">Construction contracts define timelines, scopes, change order procedures, and payment terms — but disputes arise when any party fails to perform. We enforce your contractual rights and defend against improperly filed claims, including those from general contractors, property owners, or other trades.</div>
-      <a class="practice-link" href="#">Construction Contract Disputes →</a>
-    </div>
-    <div class="practice-card">
-      <span class="practice-icon">🔧</span>
-      <div class="practice-title">Construction Liens &amp; Payment Disputes</div>
-      <div class="practice-body">Cash flow is the lifeblood of any construction business. Wisconsin's mechanic's lien laws are powerful — but strict. We help contractors, subcontractors, and suppliers file, enforce, and defend against liens, and we pursue every available avenue to get your money back. Lien rights expire. Act now.</div>
-      <a class="practice-link" href="#">Wisconsin Mechanic's Liens →</a>
-    </div>
-    <div class="practice-card">
-      <span class="practice-icon">🏗</span>
-      <div class="practice-title">Construction Defect Claims</div>
-      <div class="practice-body">Whether you're a property owner pursuing a defect claim or a contractor defending against one — workmanship allegations, warranty disputes, and implied habitability claims require attorneys who understand construction standards, not just legal standards. We handle both sides: pursuing legitimate defect claims and dismantling inflated or fraudulent ones.</div>
-      <a class="practice-link" href="#">Construction Defect Claims Wisconsin →</a>
-    </div>
-    <div class="practice-card">
-      <span class="practice-icon">🏢</span>
-      <div class="practice-title">Commercial Litigation</div>
-      <div class="practice-body">Business disputes don't stay in their lanes. We represent Wisconsin companies in complex commercial litigation — contract enforcement, business torts, commercial lease disputes, and financial claims — with the same strategic, results-focused approach we bring to construction matters.</div>
-      <a class="practice-link" href="#">Commercial Litigation Wisconsin →</a>
-    </div>
-    <div class="practice-card">
-      <span class="practice-icon">🏠</span>
-      <div class="practice-title">Real Estate &amp; Property Disputes</div>
-      <div class="practice-body">Construction and real estate are inseparable — and their disputes often are too. We represent clients in property rights conflicts, development disputes, boundary and easement claims, and contractual obligations arising from the sale or development of real property.</div>
-      <a class="practice-link" href="#">Real Estate Litigation Wisconsin →</a>
-    </div>
-  </div>
-</div>
-
-<!-- WHY CLIENTS CHOOSE US -->
-<div class="section">
-  <div class="section-label">Why Turiciano Law</div>
-  <h2 class="copy-headline">Construction Litigation Is Different.<br>Your Attorney Should <em>Know the Business</em>.</h2>
-  <div class="body-copy">
-    <p>
-      General litigators can take a construction case. But construction disputes bring their own vocabulary, documents, timelines, leverage points, and business pressures. Prime contracts cascade down to subcontracts. Change orders create payment fights. Schedule delays become money claims. Insurance, indemnification, and bonding can change the entire strategy.
-    </p>
-    <p>
-      David Turiciano has practiced law in Wisconsin since 2001 and has focused significant work on construction litigation, payment disputes, lien law, and business conflicts involving the construction industry. He has spoken to contractor associations, written about payment strategies and lien law, and received Rising Stars recognition in construction litigation. His construction experience is not a sideline. It is central to the way he represents clients.
-    </p>
-  </div>
-
-  <ul class="bullet-list" style="margin-top:1.5rem;">
-    <li>Construction litigation focus — built around the business realities of contractors, subs, suppliers, developers, and owners</li>
-    <li>25+ years of Wisconsin legal experience in state and federal courts</li>
-    <li>Admitted in Wisconsin, Illinois, and multiple federal district courts</li>
-    <li>Practical, business-minded approach — we understand cash flow and project timelines</li>
-    <li>Litigation-ready advocacy when necessary; efficient resolution when possible</li>
-    <li>Responsive communication — you hear from us, not just a paralegal</li>
-    <li>Strong grasp of insurance, indemnification, and bonding issues</li>
-  </ul>
-</div>
-
-<!-- ATTORNEY BIO -->
-<div class="section">
-  <div class="section-label">Attorney</div>
-
-  <div class="bio-layout">
-    <div class="bio-left">
-      <div class="bio-photo-placeholder">
-        <span class="bio-photo-label">Photo of David J. Turiciano</span>
+    <section class="section">
+      <div class="section-label">Choose Your Situation</div>
+      <h2 class="copy-headline">Whether You Are Pursuing a Claim or Defending Against One.</h2>
+      <p class="copy-sub">Construction disputes usually start from one of two places. Either your business is owed money, or someone is coming after your work, your contract, or your reputation.</p>
+      <div class="split-grid">
+        <article class="path-card">
+          <h3>Going After What You Are Owed</h3>
+          <p>When payment stops, a change order is disputed, or the other side refuses to honor the contract, the legal strategy has to protect both the money and the business relationship when possible.</p>
+          <ul>
+            <li>Breach of contract claims</li>
+            <li>Mechanic's lien enforcement</li>
+            <li>Payment disputes and recovery</li>
+            <li>Project delay and change order claims</li>
+            <li>Business collections</li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html">Discuss a Claim</a>
+        </article>
+        <article class="path-card">
+          <h3>Being Sued or Threatened</h3>
+          <p>When a client, owner, or developer alleges defective work, negligence, warranty violations, or contract breaches, early response matters. What you say first can shape the entire case.</p>
+          <ul>
+            <li>Breach of contract defense</li>
+            <li>Construction defect and negligence defense</li>
+            <li>Warranty and habitability claims</li>
+            <li>Right to Cure notice response</li>
+            <li>Insurance and indemnification disputes</li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html">Build a Defense</a>
+        </article>
       </div>
-      <ul class="credential-list">
-        <li>J.D. — Loyola University Chicago School of Law</li>
-        <li>B.A. — University of Illinois at Chicago, 1996</li>
-        <li>Wisconsin Bar — Admitted 2001</li>
-        <li>Illinois Bar — Admitted 2000</li>
-        <li>U.S. District Court — E.D. Wisconsin</li>
-        <li>U.S. District Court — W.D. Wisconsin</li>
-        <li>U.S. District Court — N.D. Illinois (incl. Trial Bar)</li>
-        <li>U.S. District Court — C.D. Illinois</li>
-        <li>U.S. District Court — S.D. Illinois</li>
-        <li>Rising Stars — Construction Litigation 2010–2013</li>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Who We Represent</div>
+      <h2 class="copy-headline">Legal Protection for the People Who Build Wisconsin.</h2>
+      <p class="copy-sub">From general contractors to specialty trades, suppliers to property owners, Turiciano Law represents construction clients when a dispute threatens the project, the payment, or the business.</p>
+      <div class="practice-grid">
+        <article class="practice-card"><h3>General Contractors</h3><p>Contract disputes, subcontractor issues, defect claims, payment conflicts, project delays, and litigation strategy.</p></article>
+        <article class="practice-card"><h3>Subcontractors and Trades</h3><p>Payment recovery, lien rights, change order disputes, scope conflicts, and defense against workmanship allegations.</p></article>
+        <article class="practice-card"><h3>Developers and Owners</h3><p>Construction contract enforcement, defect claims, project disputes, and business litigation connected to real property.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Why Turiciano Law</div>
+      <h2 class="copy-headline">Construction Litigation Is Different. Your Attorney Should Know That.</h2>
+      <div class="body-copy" style="margin-top:1.25rem;">
+        <p>General litigators can handle a construction case. But they often spend valuable time learning what construction-focused counsel already knows: how prime contracts cascade down to subcontracts, how change orders create disputes, how schedule delays become money claims, and how insurance interacts with indemnification language.</p>
+      </div>
+      <ul class="bullet-list">
+        <li>Construction litigation focus, not a generalist approach</li>
+        <li>Wisconsin legal experience in state and federal courts</li>
+        <li>Business-minded strategy for cash flow, bonding, insurance, and reputation</li>
+        <li>Direct communication and practical guidance throughout the matter</li>
+        <li>Prepared to negotiate efficiently or litigate when necessary</li>
       </ul>
-    </div>
-    <div class="bio-right">
-      <div class="bio-name">David J. Turiciano</div>
-      <div class="bio-title">Wisconsin Construction Litigation Attorney</div>
+    </section>
 
-      <div class="body-copy">
-        <p>
-          David J. Turiciano has spent more than two decades handling business and construction disputes. As the founder of Turiciano Law, David represents contractors, subcontractors, suppliers, developers, property owners, and business clients when construction projects — and the money behind them — become contested.
-        </p>
-        <p>
-          He earned his Juris Doctor from Loyola University Chicago School of Law and his undergraduate degree from the University of Illinois at Chicago. He has been admitted to practice in Wisconsin since 2001, and holds admission in Illinois and multiple federal district courts — including the Trial Bar of the Northern District of Illinois.
-        </p>
-        <p>
-          His peers have recognized his work: David was selected to Rising Stars in Construction Litigation four consecutive years (2010–2013). He has also been a featured speaker for contractor associations on payment strategies, lien law, and contract protection — practical, business-focused legal education that reflects the issues his clients face in the field.
-        </p>
-        <p>
-          David approaches every case with a businessman's eye and a litigator's instincts. He knows that for contractors, money is not abstract. A disputed invoice, a withheld payment, or a defect claim can affect payroll, bonding, insurance, and reputation. He works with urgency, communicates directly, and prepares each matter with the pressure points in mind.
-        </p>
-        <p>
-          His office is located in Grafton, Wisconsin, serving clients throughout the Milwaukee metro area and across the state.
-        </p>
-      </div>
-
-      <div style="margin-top:2rem;">
-        <div class="pullquote" style="margin:0;">
-          <p>"Dave did a fantastic job collecting from our most challenging customers. In some cases, just mentioning his name got the job done. I'd hate to be the person on the opposite side of him."</p>
-          <div class="pullquote-attr">— Client Review, Langer Roofing</div>
+    <section class="cta-banner">
+      <div class="cta-inner">
+        <h2>Your Dispute Is a Business Problem Before It Is a Legal File.</h2>
+        <p>Speak with a construction litigation attorney who understands the contracts, the project realities, and the financial pressure behind the dispute.</p>
+        <div class="cta-row" style="justify-content:center;">
+          <a class="btn btn-primary" href="contact.html">Schedule a Consultation</a>
+          <a class="btn btn-secondary" href="tel:4145592406">Call (414) 559-2406</a>
         </div>
       </div>
-    </div>
-  </div>
-</div>
+    </section>
+  </main>
 
-<!-- DISPUTE TYPES / RESULTS -->
-<div class="section">
-  <div class="section-label">Construction Disputes We Handle</div>
-  <h2 class="copy-headline">Whether You're Pursuing a Claim<br>or <em>Defending Against One</em>.</h2>
-  <p class="copy-sub">We represent construction businesses on both sides of the dispute. Offensive and defensive. Here are the matter types we handle most frequently.</p>
-
-  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
-    <div>
-      <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);">When You're Going After What You're Owed</div>
-      <div class="dispute-grid" style="grid-template-columns: 1fr; margin-top: 0;">
-        <div class="dispute-item">Breach of contract claims</div>
-        <div class="dispute-item">Mechanic's lien enforcement</div>
-        <div class="dispute-item">Payment disputes &amp; recovery</div>
-        <div class="dispute-item">Project delay claims</div>
-        <div class="dispute-item">Change order disputes</div>
-        <div class="dispute-item">Business collections</div>
-        <div class="dispute-item">Wrongful termination of contract</div>
-        <div class="dispute-item">Surety &amp; bond claims</div>
-      </div>
-    </div>
-    <div>
-      <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);">When a Client Is Coming After You</div>
-      <div class="dispute-grid" style="grid-template-columns: 1fr; margin-top: 0;">
-        <div class="dispute-item">Breach of contract defense</div>
-        <div class="dispute-item">Construction negligence defense</div>
-        <div class="dispute-item">Construction defect claims</div>
-        <div class="dispute-item">Warranty &amp; habitability claims</div>
-        <div class="dispute-item">Right to Cure process response</div>
-        <div class="dispute-item">Fraud &amp; misrepresentation allegations</div>
-        <div class="dispute-item">Insurance &amp; indemnification disputes</div>
-        <div class="dispute-item">Contractor / subcontractor disputes</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="editor-note"><strong>REVIEW NOTE:</strong> Keep this two-column offensive/defensive layout. It is one of the strongest conversion ideas in the draft. Confirm with David that every listed claim type fits his current practice and conflict-screening preferences.</div>
-
-  <p style="margin-top:2rem;"><a class="cta-primary" href="#contact">Protect Your Business Before It Escalates →</a></p>
-</div>
-
-<!-- FAQ -->
-<div class="section">
-  <div class="section-label">Frequently Asked Questions</div>
-  <h2 class="copy-headline">Common Questions — Whether You're<br><em>Pursuing or Defending</em> a Claim</h2>
-
-  <div class="faq-item">
-    <div class="faq-q">I'm a contractor — a former client just filed a claim against me. What should I do?</div>
-    <div class="faq-a">Call an attorney before you respond — to the client, their attorney, or anyone else. Do not admit fault, negotiate informally, or assume the claim will go away. In Wisconsin, property owners claiming construction defects must first serve you written notice before filing suit, and you have a window to inspect, respond, and potentially resolve the matter before litigation begins. How you handle that window matters enormously. We help contractors navigate this process from the first demand letter through full litigation defense if it comes to that.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">What is Wisconsin's Right to Cure Law, and how does it protect contractors?</div>
-    <div class="faq-a">Wisconsin's Right to Cure Law (Wis. Stat. 895.07) creates a pre-suit process for many construction defect claims involving workmanship, materials, or code compliance. Depending on the facts, the contractor or supplier may have rights to inspect, test, offer repair, offer settlement, or otherwise respond before litigation proceeds. If the process is not followed properly, it may create procedural defenses or affect how the claim moves forward. We help contractors respond strategically during this window — sometimes resolving disputes before they become lawsuits.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">What should I do the moment a construction dispute arises?</div>
-    <div class="faq-a">Call an attorney before you respond to any written notice, before you sign any amendment, and before you give up any rights. Early legal guidance is far cheaper than fixing a strategy that's already been compromised. Disputes that are documented and managed from day one are disputes that get resolved — or won — more efficiently.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Can I still enforce a construction lien in Wisconsin?</div>
-    <div class="faq-a">Wisconsin construction lien rights are deadline-sensitive. The applicable notice and filing requirements depend on your role, your contract, and the project. If a deadline is missed, lien rights may be lost regardless of the amount owed. If payment is being withheld, speak with counsel before assuming you still have time.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Do you represent contractors or property owners?</div>
-    <div class="faq-a">Both. We represent general contractors, subcontractors, specialty trades, suppliers, developers, and property owners — depending on the matter. We evaluate every engagement to ensure there's no conflict, and we represent whoever needs an aggressive advocate at the table.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Can my dispute be resolved without going to trial?</div>
-    <div class="faq-a">Many can. Mediation and negotiation resolve many construction disputes — but effective leverage in those conversations usually comes from thorough preparation. The other side negotiates differently when the documents, damages, defenses, and trial posture are organized from the beginning.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Do you only handle large construction disputes?</div>
-    <div class="faq-a">We evaluate each matter individually. The right question isn't about the dollar amount — it's about whether pursuing the claim makes strategic sense for your business. Schedule a consultation and we'll give you an honest assessment.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">What courts are you admitted to practice in?</div>
-    <div class="faq-a">David is admitted in Wisconsin state courts, Illinois state courts, the U.S. District Courts for the Eastern and Western Districts of Wisconsin, and multiple federal district courts in Illinois — including the Trial Bar of the Northern District of Illinois. We handle both state and federal litigation.</div>
-  </div>
-</div>
-
-<!-- FINAL CTA BANNER -->
-<div class="cta-banner">
-  <div class="cta-banner-inner">
-    <h2>Protect Your Position Before the Dispute Controls the Project.</h2>
-    <p>Construction disputes create financial exposure, strain business relationships, and can derail projects. The earlier you understand your rights, deadlines, documents, and leverage, the stronger your position can be. Speak with an attorney who understands construction, Wisconsin law, and the business pressure behind the dispute.</p>
-    <div class="cta-row" style="justify-content:center;">
-      <a class="cta-primary" href="#contact">Schedule a Consultation →</a>
-      <a class="cta-secondary" href="tel:4145592406">Call (414) 559-2406</a>
-    </div>
-  </div>
-</div>
-
-
-<!-- ═══════════════════════════════════════════════ -->
-<!-- PAGE: CONTACT -->
-<!-- ═══════════════════════════════════════════════ -->
-<div class="page-divider">PAGE: CONTACT</div>
-
-<div class="section">
-  <div class="section-label">Contact Turiciano Law</div>
-  <h2 class="copy-headline">Speak With a Wisconsin<br><em>Construction Litigation Attorney</em></h2>
-  <p class="copy-sub">Initial consultations are an opportunity to discuss your situation confidentially and understand your options. Tell us about your matter below.</p>
-
-  <div class="editor-note"><strong>REVIEW NOTE:</strong> Good low-friction intro. Do not say "free consultation" unless David explicitly approves. Also confirm whether "within one business day" is a promise he wants on the form button.</div>
-
-  <div style="display:grid; grid-template-columns: 1fr 280px; gap: 3rem; margin-top: 2rem;">
-    <div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label class="form-label">Your Name *</label>
-          <input class="form-input" type="text" placeholder="First and Last Name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Company / Business</label>
-          <input class="form-input" type="text" placeholder="Company Name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone Number *</label>
-          <input class="form-input" type="tel" placeholder="(414) 000-0000">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email Address *</label>
-          <input class="form-input" type="email" placeholder="you@company.com">
-        </div>
-        <div class="form-group full">
-          <label class="form-label">Type of Legal Matter</label>
-          <select class="form-select">
-            <option value="">Select One...</option>
-            <optgroup label="I Need to Pursue a Claim">
-              <option>Construction Contract Dispute</option>
-              <option>Mechanic's Lien / Payment Dispute</option>
-              <option>Project Delay Claim</option>
-              <option>Change Order / Scope Dispute</option>
-              <option>Business Collections</option>
-            </optgroup>
-            <optgroup label="I'm Being Sued or Threatened with a Claim">
-              <option>Breach of Contract Defense</option>
-              <option>Construction Defect / Negligence Defense</option>
-              <option>Warranty or Habitability Claim Defense</option>
-              <option>Right to Cure Notice Received</option>
-            </optgroup>
-            <optgroup label="Other Matters">
-              <option>Commercial Litigation</option>
-              <option>Real Estate / Property Dispute</option>
-              <option>Other</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="form-group full">
-          <label class="form-label">Describe Your Situation</label>
-          <textarea class="form-textarea" placeholder="Briefly describe the dispute — the more context you can provide, the better we can help in our first conversation."></textarea>
-        </div>
-        <div class="form-group full">
-          <button class="form-submit">Send Message</button>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div style="margin-bottom:2rem;">
-        <div class="section-label" style="margin-bottom:1rem;">Office</div>
-        <div class="body-copy" style="font-size:0.875rem;">
-          <p><strong>Turiciano Law, S.C.</strong><br>2230 Edgewater Drive<br>Grafton, WI 53024</p>
-          <p style="margin-top:0.75rem;"><strong>Phone:</strong> (414) 559-2406</p>
-          <p><strong>Email:</strong> [EMAIL]</p>
-          <p style="margin-top:0.75rem;"><strong>Office Hours:</strong><br>Monday–Friday, 8:30 a.m. – 5:00 p.m.</p>
-        </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">Turiciano Law</div>
+        <p class="footer-text">Wisconsin construction litigation counsel for contractors, subcontractors, suppliers, developers, property owners, and construction businesses.</p>
       </div>
       <div>
-        <div class="section-label" style="margin-bottom:1rem;">Also Serving</div>
-        <div class="body-copy" style="font-size:0.8rem; color: var(--muted);">
-          Milwaukee · Grafton · Ozaukee County · Washington County · Waukesha County · Sheboygan · Racine · Kenosha · Green Bay · Madison · And clients throughout Wisconsin
-        </div>
+        <div class="footer-label">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="practice-areas.html">Practice Areas</a></li>
+          <li><a href="attorney.html">Attorney</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-label">Office</div>
+        <p class="footer-text"><strong>Turiciano Law, S.C.</strong><br>2230 Edgewater Drive<br>Grafton, WI 53024</p>
+        <p class="footer-text" style="margin-top:.7rem;">Phone: <a href="tel:4145592406">(414) 559-2406</a><br>Email: <a href="mailto:info@turicianolaw.com">info@turicianolaw.com</a></p>
       </div>
     </div>
-  </div>
-</div>
-
-
-<!-- ═══════════════════════════════════════════════ -->
-<!-- SEO LANDING PAGES -->
-<!-- ═══════════════════════════════════════════════ -->
-<div class="page-divider">SEO LANDING PAGES — COPY BRIEFS</div>
-
-<div class="section">
-  <div class="section-label">Recommended SEO Pages</div>
-  <h2 class="copy-headline">Dedicated Landing Pages<br>to <em>Capture High-Intent Search</em></h2>
-  <p class="copy-sub">Each page below should have unique copy, its own meta title, a location-specific H1 where appropriate, internal links to related practice areas, and a focused consultation CTA.</p>
-
-  <div class="seo-grid">
-    <div class="seo-card">
-      <div class="seo-card-title">Contractor Being Sued Wisconsin</div>
-      <div class="seo-card-meta">Defense — High Intent, Low Competition</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Wisconsin Construction Litigation Attorney</div>
-      <div class="seo-card-meta">Primary — Highest Priority</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Milwaukee Construction Litigation Lawyer</div>
-      <div class="seo-card-meta">Geographic — Milwaukee Metro</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Construction Contract Disputes Wisconsin</div>
-      <div class="seo-card-meta">Practice Area — High Intent</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Mechanic's Liens Wisconsin</div>
-      <div class="seo-card-meta">Practice Area — Lien Law</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Milwaukee Mechanic's Lien Attorney</div>
-      <div class="seo-card-meta">Geographic — Payment Recovery</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Contractor Payment Disputes Wisconsin</div>
-      <div class="seo-card-meta">Practice Area — Payment Recovery</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Construction Defect Defense Attorney Wisconsin</div>
-      <div class="seo-card-meta">Practice Area — Defect Defense</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Wisconsin Right to Cure Attorney</div>
-      <div class="seo-card-meta">Practice Area — Commercial</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Real Estate Litigation Wisconsin</div>
-      <div class="seo-card-meta">Practice Area — Real Property</div>
-    </div>
-    <div class="seo-card">
-      <div class="seo-card-title">Wisconsin Contractor Payment Lawyer</div>
-      <div class="seo-card-meta">Audience — Contractor-Focused</div>
-    </div>
-  </div>
-
-  <div class="editor-note" style="margin-top:1.5rem;"><strong>NEXT STEP:</strong> Each SEO page needs unique copy with: (1) a keyword-rich H1, (2) Wisconsin-specific legal context, (3) plain-English explanation of the legal issue, (4) what Turiciano Law does about it, (5) a CTA, and (6) attorney review before launch. Avoid publishing statute-specific claims without legal approval.</div>
-</div>
-
-
-<!-- ═══════════════════════════════════════════════ -->
-<!-- COPY STRATEGY NOTES -->
-<!-- ═══════════════════════════════════════════════ -->
-<div class="page-divider">COPY STRATEGY NOTES</div>
-
-<div class="section">
-  <div class="section-label">Strategy</div>
-  <h2 class="copy-headline">Why This Copy Is Written<br>the Way It Is</h2>
-
-  <ul class="bullet-list">
-    <li><strong>Urgency without overstatement:</strong> The revised copy keeps deadline and leverage pressure, but softens claims that could feel theatrical or legally overbroad.</li>
-    <li><strong>Defense angle is now explicit throughout:</strong> The hero, supporting copy, practice cards, dispute types, FAQ, and contact form all address both the contractor-as-plaintiff and contractor-as-defendant use case. This doubles the addressable audience without diluting the brand.</li>
-    <li><strong>Right to Cure as a contractor advantage:</strong> Wisconsin's mandatory pre-suit notice process is positioned as a tool David uses to help contractors — not just legal trivia. It signals specific Wisconsin expertise and gives contractors who receive a demand letter an immediate reason to call.</li>
-    <li><strong>Real quote as social proof:</strong> The Langer Roofing client testimonial ("just mentioning his name got the job done") is pulled from David's actual LinkedIn. It should be verified and used — it's the most powerful credibility signal in the entire copy package.</li>
-    <li><strong>His own quote as positioning:</strong> The "Bible until now" quote is uniquely David's — no competing firm has it. It signals industry fluency and makes the page feel lived-in, not templated.</li>
-    <li><strong>Urgency bar at the top:</strong> Lien deadlines. Don't wait. This runs on every page. Conditions the visitor from second one to feel the stakes.</li>
-    <li><strong>Controlled strength over theatrics:</strong> The revised voice still sounds tough, but more measured: protect the business, preserve leverage, organize the facts, prepare for litigation, and resolve efficiently when possible.</li>
-    <li><strong>Federal court admissions listed:</strong> This is a credibility detail most construction attorneys don't surface. It signals high-stakes capability and differentiates from solo practitioners who only work in county court.</li>
-    <li><strong>Contact form uses optgroups:</strong> "I need to pursue a claim" vs "I'm being sued" — this tells David immediately what type of client is reaching out, and signals to the visitor that his firm handles their specific situation.</li>
-  </ul>
-</div>
-
+    <div class="footer-bottom">© 2026 Turiciano Law, S.C. This website is for informational purposes only and does not create an attorney-client relationship. Prior results do not guarantee a similar outcome.</div>
+  </footer>
 </body>
 </html>
